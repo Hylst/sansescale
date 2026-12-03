@@ -916,8 +916,8 @@ export default function App() {
 
           {/* Boutons flottants */}
           <div className="absolute top-3 right-3 flex items-center gap-2 z-20">
-            <button onPointerDown={(e) => { e.stopPropagation(); toggleMute(); }} className="w-10 h-10 rounded-xl bg-black/40 hover:bg-black/60 backdrop-blur border border-white/20 flex items-center justify-center text-lg shadow-lg transition-transform active:scale-95" title={isMuted ? "Activer (M)" : "Couper (M)"}>{isMuted ? "🔇" : "🔊"}</button>
-            <button onPointerDown={(e) => { e.stopPropagation(); toggleFullscreen(); }} className="w-10 h-10 rounded-xl bg-black/40 hover:bg-black/60 backdrop-blur border border-white/20 flex items-center justify-center text-lg shadow-lg transition-transform active:scale-95" title={isFullscreen ? "Quitter (F)" : "Plein écran (F)"}>{isFullscreen ? "🗗" : "⛶"}</button>
+            <button type="button" aria-label={isMuted ? "Activer le son (M)" : "Couper le son (M)"} onPointerDown={(e) => { e.stopPropagation(); toggleMute(); }} className="w-10 h-10 rounded-xl bg-black/40 hover:bg-black/60 backdrop-blur border border-white/20 flex items-center justify-center text-lg shadow-lg transition-transform active:scale-95" title={isMuted ? "Activer (M)" : "Couper (M)"}>{isMuted ? "🔇" : "🔊"}</button>
+            <button type="button" aria-label={isFullscreen ? "Quitter le plein écran (F)" : "Plein écran (F)"} onPointerDown={(e) => { e.stopPropagation(); toggleFullscreen(); }} className="w-10 h-10 rounded-xl bg-black/40 hover:bg-black/60 backdrop-blur border border-white/20 flex items-center justify-center text-lg shadow-lg transition-transform active:scale-95" title={isFullscreen ? "Quitter (F)" : "Plein écran (F)"}>{isFullscreen ? "🗗" : "⛶"}</button>
           </div>
 
           {isFullscreen && (
