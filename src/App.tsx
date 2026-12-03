@@ -87,6 +87,19 @@ const MOUNTAINS = makeScenery(42, 40, 80, 220);
 const HILLS = makeScenery(77, 50, 40, 120);
 const TREES = makeScenery(123, 70, 20, 60);
 
+function loadStringList(key: string, fallback: string[]): string[] {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((value): value is string => typeof value === "string")
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -94,25 +107,13 @@ export default function App() {
   // === Stats / Progression ===
   const [coins, setCoins] = useState(() => parseInt(localStorage.getItem("sansescale-coins") || "0", 10));
   const [highScore, setHighScore] = useState(() => parseInt(localStorage.getItem("sansescale-highscore") || "0", 10));
-  const [unlockedSkins, setUnlockedSkins] = useState<string[]>(() => {
-    const s = localStorage.getItem("sansescale-skins");
-    return s ? JSON.parse(s) : ["classic"];
-  });
-  const [unlockedHats, setUnlockedHats] = useState<string[]>(() => {
-    const s = localStorage.getItem("sansescale-hats");
-    return s ? JSON.parse(s) : ["none"];
-  });
+  const [unlockedSkins, setUnlockedSkins] = useState<string[]>(() => loadStringList("sansescale-skins", ["classic"]));
+  const [unlockedHats, setUnlockedHats] = useState<string[]>(() => loadStringList("sansescale-hats", ["none"]));
   const [selectedSkin, setSelectedSkin] = useState(() => localStorage.getItem("sansescale-equipped-skin") || "classic");
   const [selectedHat, setSelectedHat] = useState(() => localStorage.getItem("sansescale-equipped-hat") || "none");
   const [gamesPlayed, setGamesPlayed] = useState(() => parseInt(localStorage.getItem("sansescale-games-played") || "0", 10));
-  const [biomesVisited, setBiomesVisited] = useState<string[]>(() => {
-    const s = localStorage.getItem("sansescale-biomes-visited");
-    return s ? JSON.parse(s) : ["meadow"];
-  });
-  const [claimedAchievements, setClaimedAchievements] = useState<string[]>(() => {
-    const s = localStorage.getItem("sansescale-achievements");
-    return s ? JSON.parse(s) : [];
-  });
+  const [biomesVisited, setBiomesVisited] = useState<string[]>(() => loadStringList("sansescale-biomes-visited", ["meadow"]));
+  const [claimedAchievements, setClaimedAchievements] = useState<string[]>(() => loadStringList("sansescale-achievements", []));
 
   // === UI State ===
   const [gameState, setGameState] = useState<"menu" | "playing" | "gameover">("menu");
